@@ -1,0 +1,72 @@
+name: cortex
+description: Cortex — RAG-powered notes & AI assistant mobile app
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ─── State management ────────────────────────────────────────────────────────
+  flutter_riverpod: ^2.5.1
+  hooks_riverpod: ^2.5.1
+  flutter_hooks: ^0.20.5
+  riverpod_annotation: ^2.3.5
+
+  # ─── Local database (Drift / SQLite) ─────────────────────────────────────────
+  drift: ^2.18.0
+  sqlite3_flutter_libs: ^0.5.24   # native builds (Android/iOS/desktop)
+  sqlite3: ^2.4.3                 # provides sqlite3.wasm for web
+  path_provider: ^2.1.3
+  path: ^1.9.0
+
+  # ─── Secure storage ──────────────────────────────────────────────────────────
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.3.2
+
+  # ─── HTTP client ─────────────────────────────────────────────────────────────
+  dio: ^5.4.3+1
+
+  # ─── File handling ────────────────────────────────────────────────────────────
+  file_picker: ^8.0.7
+  image_picker: ^1.1.2
+
+  # ─── Navigation ───────────────────────────────────────────────────────────────
+  go_router: ^14.0.0
+
+  # ─── UI ──────────────────────────────────────────────────────────────────────
+  cupertino_icons: ^1.0.6
+
+  # ─── Serialization ───────────────────────────────────────────────────────────
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^4.0.0
+
+  # ─── Code generation ─────────────────────────────────────────────────────────
+  build_runner: ^2.4.11
+  drift_dev: ^2.18.0
+  freezed: ^2.5.2
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.4.0
+  custom_lint: ^0.6.4
+  riverpod_lint: ^2.3.10
+
+  # ─── Testing ─────────────────────────────────────────────────────────────────
+  mockito: ^5.4.4
+
+flutter:
+  uses-material-design: true
+
+  # Web assets — sqlite3.wasm and drift_worker.js must be present in web/.
+  # See README for how to generate/copy these files.
+  assets:
+    - web/sqlite3.wasm
+    - web/drift_worker.js

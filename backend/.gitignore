@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+coverage/
+*.log
+.prisma/
+prisma/migrations/
+pnpm-lock.yaml

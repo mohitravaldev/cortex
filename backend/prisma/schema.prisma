@@ -1,0 +1,74 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pgvector(map: "vector")]
+}
+
+model User {
+  id               String      @id @default(cuid())
+  email            String      @unique
+  passwordHash     String
+  /// Bcrypt hash of the latest refresh token — null means logged out
+  refreshTokenHash String?
+  /// Application roles, e.g. ["user"] or ["user","admin"]
+  roles            String[]    @default(["user"])
+  createdAt        DateTime    @default(now())
+  notes            Note[]
+  posRecords       PosRecord[]
+
+  @@map("users")
+}
+
+model Note {
+  id          String    @id @default(cuid())
+  userId      String
+  title       String
+  body        String    @db.Text
+  attachments Json      @default("[]")
+  syncedAt    DateTime?
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vectors     Vector[]
+
+  @@index([userId])
+  @@map("notes")
+}
+
+model PosRecord {
+  id         String   @id @default(cuid())
+  userId     String
+  rawText    String   @db.Text
+  parsedJson Json     @default("{}")
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vectors    Vector[]
+
+  @@index([userId])
+  @@map("pos_records")
+}
+
+model Vector {
+  id          String  @id @default(cuid())
+  objectType  String
+  objectId    String
+  chunkIndex  Int
+  /// SHA-256 hash of the chunk text — used for idempotency (skip re-embedding unchanged chunks)
+  chunkHash   String?
+  /// pgvector column — dimension must match EMBEDDING_DIM env (default 3072)
+  embedding   Unsupported("vector(3072)")
+  text        String  @db.Text
+  score       Float?
+
+  noteId      String?
+  posRecordId String?
+  note        Note?      @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  posRecord   PosRecord? @relation(fields: [posRecordId], references: [id], onDelete: Cascade)
+
+  @@unique([objectType, objectId, chunkIndex])
+  @@index([objectType, objectId])
+  @@map("vectors")
+}
