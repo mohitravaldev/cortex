@@ -9,29 +9,29 @@ A production-ready full-stack monorepo — NestJS backend with RAG (Retrieval-Au
 │                          Cortex Monorepo                             │
 ├──────────────────────────────────────────────────────────────────────┤
 │                                                                      │
-│  ┌─────────────────┐         ┌──────────────────────────────────┐   │
-│  │  Flutter App    │  HTTPS  │         NestJS Backend           │   │
-│  │  (mobile/)      │◄───────►│         (backend/)               │   │
-│  │                 │         │                                  │   │
-│  │  • Riverpod     │         │  ┌─────────┐  ┌──────────────┐  │   │
-│  │  • Drift SQLite │         │  │  Auth   │  │    Notes     │  │   │
-│  │  • Secure Store │         │  │  Module │  │    Module    │  │   │
-│  └─────────────────┘         │  └─────────┘  └──────────────┘  │   │
-│                              │  ┌─────────┐  ┌──────────────┐  │   │
-│                              │  │   POS   │  │  AI / RAG    │  │   │
-│                              │  │  Module │  │    Module    │  │   │
-│                              │  └─────────┘  └──────────────┘  │   │
-│                              │  ┌─────────────────────────────┐ │   │
-│                              │  │     Ingestion Worker        │ │   │
-│                              │  │  (BullMQ — OCR, chunk,      │ │   │
-│                              │  │   embed, upsert vectors)    │ │   │
-│                              │  └─────────────────────────────┘ │   │
-│                              └───────┬──────────────────────────┘   │
-│                                      │                              │
-│  ┌────────────┐  ┌─────────┐  ┌──────┴──────┐  ┌───────────────┐  │
-│  │ PostgreSQL │  │  Redis  │  │   MinIO     │  │  OpenAI /     │  │
-│  │ + pgvector │  │  Queue  │  │ (S3-compat) │  │  Gemini API   │  │
-│  └────────────┘  └─────────┘  └─────────────┘  └───────────────┘  │
+│  ┌─────────────────┐         ┌──────────────────────────────────┐    │
+│  │  Flutter App    │  HTTPS  │         NestJS Backend           │    │
+│  │  (mobile/)      │◄───────►│         (backend/)               │    │
+│  │                 │         │                                  │    │
+│  │  • Riverpod     │         │  ┌─────────┐  ┌──────────────┐   │    │
+│  │  • Drift SQLite │         │  │  Auth   │  │    Notes     │   │    │
+│  │  • Secure Store │         │  │  Module │  │    Module    │   │    │
+│  └─────────────────┘         │  └─────────┘  └──────────────┘   │    │
+│                              │  ┌─────────┐  ┌──────────────┐   │    │
+│                              │  │   POS   │  │  AI / RAG    │   │    │
+│                              │  │  Module │  │    Module    │   │    │
+│                              │  └─────────┘  └──────────────┘   │    │
+│                              │  ┌─────────────────────────────┐ │    │
+│                              │  │     Ingestion Worker        │ │    │
+│                              │  │  (BullMQ — OCR, chunk,      │ │    │
+│                              │  │   embed, upsert vectors)    │ │    │
+│                              │  └─────────────────────────────┘ │    │
+│                              └───────┬──────────────────────────┘    │
+│                                      │                               │
+│  ┌────────────┐  ┌─────────┐  ┌──────┴──────┐  ┌───────────────┐     │
+│  │ PostgreSQL │  │  Redis  │  │   MinIO     │  │  OpenAI /     │     │
+│  │ + pgvector │  │  Queue  │  │ (S3-compat) │  │  Gemini API   │     │
+│  └────────────┘  └─────────┘  └─────────────┘  └───────────────┘     │
 │                                                                      │
 └──────────────────────────────────────────────────────────────────────┘
 ```
@@ -109,6 +109,10 @@ flutter run
 | MinIO     | http://localhost:9001     | Object storage console |
 | Postgres  | localhost:5432            | PostgreSQL + pgvector  |
 | Redis     | localhost:6379            | Cache + BullMQ         |
+
+## Privacy-First Architecture 
+
+→ Because it is self-hostable with a local PostgreSQL/pgvector instance, your "Second Brain" data is never used to train third-party models. You own your data sovereignty.
 
 ## License
 
